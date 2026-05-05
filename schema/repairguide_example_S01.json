@@ -1,0 +1,209 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "repair": "https://repairguide.schema.org/"
+  },
+
+  "@type": ["HowTo", "repair:RepairGuide"],
+
+  "name": "How to clean drain stoppage on Bosch Avantixx 7 Washing Machine",
+
+  "repair:deviceInfo": {
+    "repair:deviceType": "washing machine",
+    "repair:brand": "Bosch",
+    "repair:model": "Avantixx 7",
+    "repair:compatibleModels": ["Avantixx 7 WAS28442", "Avantixx 7 WAS32442"]
+  },
+
+  "repair:source": {
+    "repair:sourceType": "iFixit",
+    "url": "https://www.ifixit.com/Guide/How+to+clean+drain+stoppage+on+Bosch+Avantixx+7+Waching+Machine/104965",
+    "repair:organization": "iFixit",
+    "repair:analysisDate": "2026-01-18"
+  },
+
+  "repair:repairType": "cleaning_maintenance",
+  "repair:difficulty": "Easy",
+  "timeRequired": "PT30M",
+
+  "tool": [
+    { "@type": "HowToTool", "name": "pliers" },
+    { "@type": "HowToTool", "name": "flat head screwdriver" }
+  ],
+
+  "repair:safetyWarnings": [
+    {
+      "@type": "repair:SafetyWarning",
+      "text": "The AquaStop safety device contains an electric valve. Do not immerse it in water.",
+      "repair:isCritical": true,
+      "repair:arRelevance": {
+        "repair:arLevel": "LOW",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": false,
+        "repair:ar3_visualIdentification": false,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": ""
+      }
+    },
+    {
+      "@type": "repair:SafetyWarning",
+      "text": "Unplug the washing machine before starting any repair.",
+      "repair:isCritical": true,
+      "repair:arRelevance": {
+        "repair:arLevel": "LOW",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": false,
+        "repair:ar3_visualIdentification": false,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": ""
+      }
+    }
+  ],
+
+  "repair:prerequisiteSteps": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Place towels on the floor in front of the machine to absorb water spillage.",
+      "repair:stepType": "other",
+      "repair:classification": "Necessary",
+      "repair:criterion": "A4",
+      "repair:hasSourceImage": false,
+      "repair:imageCount": 0,
+      "repair:arRelevance": {
+        "repair:arLevel": "LOW",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": false,
+        "repair:ar3_visualIdentification": false,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": ""
+      }
+    }
+  ],
+
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Locate the drain filter access panel at the bottom front of the machine and open it.",
+      "repair:stepType": "access",
+      "repair:classification": "Necessary",
+      "repair:criterion": "A4",
+      "repair:hasSourceImage": true,
+      "repair:imageCount": 2,
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH",
+        "repair:ar1_spatialLocation": true,
+        "repair:ar2_physicalAction": true,
+        "repair:ar3_visualIdentification": true,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": "AR1, AR2, AR3"
+      }
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Pull out the emergency drain hose and place it into a bowl to drain the remaining water.",
+      "repair:stepType": "drainage",
+      "repair:classification": "Necessary",
+      "repair:criterion": "A4",
+      "repair:hasSourceImage": true,
+      "repair:imageCount": 1,
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH",
+        "repair:ar1_spatialLocation": true,
+        "repair:ar2_physicalAction": true,
+        "repair:ar3_visualIdentification": true,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": "AR1, AR2, AR3"
+      }
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Unscrew the drain filter by turning it counter-clockwise and remove it from the housing.",
+      "repair:stepType": "removal",
+      "repair:classification": "Necessary",
+      "repair:criterion": "A4",
+      "repair:hasSourceImage": true,
+      "repair:imageCount": 2,
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": true,
+        "repair:ar3_visualIdentification": true,
+        "repair:ar4_precisionPositioning": true,
+        "repair:arCriteriaCombination": "AR2, AR3, AR4"
+      }
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Clean the filter under running water and remove any lint, debris, or blockage.",
+      "repair:stepType": "cleaning",
+      "repair:classification": "Necessary",
+      "repair:criterion": "A4",
+      "repair:hasSourceImage": false,
+      "repair:imageCount": 0,
+      "repair:arRelevance": {
+        "repair:arLevel": "MEDIUM",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": true,
+        "repair:ar3_visualIdentification": false,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": "AR2"
+      }
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Reinsert the filter and screw it back clockwise until tight. Close the access panel.",
+      "repair:stepType": "reassembly",
+      "repair:classification": "Necessary",
+      "repair:criterion": "A4",
+      "repair:hasSourceImage": false,
+      "repair:imageCount": 0,
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": true,
+        "repair:ar3_visualIdentification": true,
+        "repair:ar4_precisionPositioning": true,
+        "repair:arCriteriaCombination": "AR2, AR3, AR4"
+      }
+    }
+  ],
+
+  "repair:tips": [
+    {
+      "@type": "repair:Tip",
+      "text": "Check water pressure before reattaching the hose: open the tap fully and confirm at least 10 liters per minute flow by placing a bucket underneath for 1 minute.",
+      "repair:tipType": "quality",
+      "repair:criterion": "B2",
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": true,
+        "repair:ar3_visualIdentification": true,
+        "repair:ar4_precisionPositioning": true,
+        "repair:arCriteriaCombination": "AR2, AR3, AR4"
+      }
+    },
+    {
+      "@type": "repair:Tip",
+      "text": "If the filter is very stiff, soak it in warm water for 5 minutes before attempting to remove it.",
+      "repair:tipType": "efficiency",
+      "repair:criterion": "B1",
+      "repair:arRelevance": {
+        "repair:arLevel": "LOW",
+        "repair:ar1_spatialLocation": false,
+        "repair:ar2_physicalAction": false,
+        "repair:ar3_visualIdentification": false,
+        "repair:ar4_precisionPositioning": false,
+        "repair:arCriteriaCombination": ""
+      }
+    }
+  ],
+
+  "repair:conclusion": "To reassemble the machine, follow these steps in reverse order. Run a short empty cycle to confirm the drain is working correctly."
+}

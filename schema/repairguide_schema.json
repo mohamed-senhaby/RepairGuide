@@ -1,0 +1,180 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "repair": "https://repairguide.schema.org/"
+  },
+
+  "@type": ["HowTo", "repair:RepairGuide"],
+
+  "name": "string",
+
+  "repair:deviceInfo": {
+    "repair:deviceType": "string",
+    "repair:brand": "string",
+    "repair:model": "string",
+    "repair:compatibleModels": ["string"]
+  },
+
+  "repair:source": {
+    "repair:sourceType": "iFixit | YouTube Video | Manufacturer Official | Repair Academy | RepairClinic | PDF Manual | Support Portal | other",
+    "url": "uri",
+    "repair:organization": "string",
+    "repair:analysisDate": "date"
+  },
+
+  "repair:repairType": "disassembly | cleaning_maintenance | filter_replacement | error_code_resolution | troubleshooting_diagnostic | installation | part_replacement | software_settings | leak_repair | electrical_testing | other",
+
+  "repair:difficulty": "Easy | Moderate | Difficult | Very Difficult | Expert | other",
+  "timeRequired": "duration (ISO 8601, e.g. PT45M)",
+
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "string"
+    }
+  ],
+
+  "repair:safetyWarnings": [
+    {
+      "@type": "repair:SafetyWarning",
+      "text": "string",
+      "repair:isCritical": "true | false",
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH | MEDIUM | LOW",
+        "repair:ar1_spatialLocation": "true | false",
+        "repair:ar2_physicalAction": "true | false",
+        "repair:ar3_visualIdentification": "true | false",
+        "repair:ar4_precisionPositioning": "true | false",
+        "repair:arCriteriaCombination": "string"
+      }
+    }
+  ],
+
+  "repair:errorCodes": [
+    {
+      "@type": "repair:ErrorCode",
+      "repair:code": "string",
+      "repair:meaning": "string",
+      "repair:cause": "string",
+      "repair:remediationSteps": [
+        {
+          "@type": "HowToStep",
+          "position": "integer",
+          "text": "string",
+          "repair:stepType": "access | disassembly | removal | inspection | cleaning | testing | installation | reassembly | navigation_ui | power_management | drainage | other",
+          "repair:classification": "Necessary | Helpful | other",
+          "repair:criterion": "A4 | B1 | B2 | B3 | B4 | other",
+          "repair:hasSourceImage": "true | false",
+          "repair:imageCount": "integer",
+          "repair:arRelevance": {
+            "repair:arLevel": "HIGH | MEDIUM | LOW",
+            "repair:ar1_spatialLocation": "true | false",
+            "repair:ar2_physicalAction": "true | false",
+            "repair:ar3_visualIdentification": "true | false",
+            "repair:ar4_precisionPositioning": "true | false",
+            "repair:arCriteriaCombination": "string"
+          }
+        }
+      ]
+    }
+  ],
+
+  "repair:problemDescriptions": [
+    {
+      "@type": "repair:ProblemDescription",
+      "text": "string",
+      "repair:componentInvolved": "string",
+      "repair:likelihood": "Top Solution | Highly Likely | Common | Less Common | other",
+      "repair:clarification": "string"
+    }
+  ],
+
+  "repair:troubleshootingGuide": [
+    {
+      "@type": "repair:TroubleshootingEntry",
+      "text": "string",
+      "repair:classification": "Necessary | Helpful | other",
+      "repair:criterion": "A1 | B2 | other",
+      "repair:isInterpretation": "true | false",
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH | MEDIUM | LOW",
+        "repair:ar1_spatialLocation": "true | false",
+        "repair:ar2_physicalAction": "true | false",
+        "repair:ar3_visualIdentification": "true | false",
+        "repair:ar4_precisionPositioning": "true | false",
+        "repair:arCriteriaCombination": "string"
+      }
+    }
+  ],
+
+  "repair:context": [
+    {
+      "@type": "repair:ContextInfo",
+      "text": "string",
+      "repair:contextType": "problem_background | component_description | prerequisite | result_explanation | applicability_scope | clarification | introduction | general_note | other",
+      "repair:classification": "Necessary | Helpful | other",
+      "repair:criterion": "A1 | B3 | other"
+    }
+  ],
+
+  "repair:tips": [
+    {
+      "@type": "repair:Tip",
+      "text": "string",
+      "repair:tipType": "efficiency | quality | context | alternative | maintenance_note | community_comment | other",
+      "repair:criterion": "B1 | B2 | B3 | B4 | other",
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH | MEDIUM | LOW",
+        "repair:ar1_spatialLocation": "true | false",
+        "repair:ar2_physicalAction": "true | false",
+        "repair:ar3_visualIdentification": "true | false",
+        "repair:ar4_precisionPositioning": "true | false",
+        "repair:arCriteriaCombination": "string"
+      }
+    }
+  ],
+
+  "repair:prerequisiteSteps": [
+    {
+      "@type": "HowToStep",
+      "position": "integer",
+      "text": "string",
+      "repair:stepType": "access | disassembly | removal | inspection | cleaning | testing | installation | reassembly | navigation_ui | power_management | drainage | other",
+      "repair:classification": "Necessary | Helpful | other",
+      "repair:criterion": "A4 | B1 | B2 | B3 | B4 | other",
+      "repair:hasSourceImage": "true | false",
+      "repair:imageCount": "integer",
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH | MEDIUM | LOW",
+        "repair:ar1_spatialLocation": "true | false",
+        "repair:ar2_physicalAction": "true | false",
+        "repair:ar3_visualIdentification": "true | false",
+        "repair:ar4_precisionPositioning": "true | false",
+        "repair:arCriteriaCombination": "string"
+      }
+    }
+  ],
+
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": "integer",
+      "text": "string",
+      "repair:stepType": "access | disassembly | removal | inspection | cleaning | testing | installation | reassembly | navigation_ui | power_management | drainage | other",
+      "repair:classification": "Necessary | Helpful | other",
+      "repair:criterion": "A4 | B1 | B2 | B3 | B4 | other",
+      "repair:hasSourceImage": "true | false",
+      "repair:imageCount": "integer",
+      "repair:arRelevance": {
+        "repair:arLevel": "HIGH | MEDIUM | LOW",
+        "repair:ar1_spatialLocation": "true | false",
+        "repair:ar2_physicalAction": "true | false",
+        "repair:ar3_visualIdentification": "true | false",
+        "repair:ar4_precisionPositioning": "true | false",
+        "repair:arCriteriaCombination": "string"
+      }
+    }
+  ],
+
+  "repair:conclusion": "string"
+}
