@@ -94,11 +94,11 @@ Contains the complete source analysis dataset from Chapter 3, including:
 
 ```bash
 # Clone the repository
-git clone https://github.com/MohamedSenhaby/RepairGuide.git
-cd RepairGuide
+git clone https://github.com/IPE-PEP/BA_Senhaby.git
+cd BA_Senhaby
 
 # Install dependencies
-pip install -r scraper/requirements.txt
+pip install -r requirements.txt
 
 # Install Playwright browser (required for anti-bot protected manufacturer pages)
 playwright install chromium
@@ -107,7 +107,7 @@ playwright install chromium
 ### Running the application
 
 ```bash
-streamlit run scraper/app.py
+streamlit run app.py
 ```
 
 Then open your browser at **http://localhost:8501**
