@@ -66,6 +66,8 @@ TRANSLATIONS = {
         "full_json": "🗂️ Full RepairGuide JSON-LD (Phase 2 Schema)",
         "download_btn": "⬇️ Download RepairGuide JSON-LD",
         "download_info": "💡 **For your thesis:** Save as `{fname}` in your `analyized_Files/` folder. Compare classification with your Phase 1 Excel file to measure AI accuracy.",
+        "section_necessary": "Necessary",
+        "section_helpful": "Helpful",
     },
     "de": {
         "config": "⚙️ Einstellungen",
@@ -134,5 +136,7 @@ TRANSLATIONS = {
         "full_json": "🗂️ Vollständiges RepairGuide JSON-LD (Phase-2-Schema)",
         "download_btn": "⬇️ RepairGuide JSON-LD herunterladen",
         "download_info": "💡 **Für Ihre Thesis:** Speichern Sie als `{fname}` im Ordner `analyized_Files/`. Vergleichen Sie die Klassifizierung mit Ihrer Phase-1-Excel-Datei.",
+        "section_necessary": "Notwendig",
+        "section_helpful": "Hilfreich",
     },
 }

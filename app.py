@@ -43,9 +43,9 @@ st.markdown("""
 }
 .phase-tag { background:#e8f5e9; color:#2e7d32; padding:3px 10px;
              border-radius:12px; font-size:0.8rem; font-weight:bold; }
-.ar-high   { color:#c62828; font-weight:bold; }
-.ar-medium { color:#f57f17; font-weight:bold; }
-.ar-low    { color:#2e7d32; }
+.ar-high   { color:#2e7d32; font-weight:bold; }
+.ar-medium { color:#f9a825; font-weight:bold; }
+.ar-low    { color:#c62828; }
 .nec  { background:#e8f5e9; border-left:4px solid #2e7d32;
         padding:8px 12px; border-radius:4px; margin:4px 0; }
 .help { background:#fff8e1; border-left:4px solid #f9a825;
@@ -106,9 +106,6 @@ with st.sidebar:
         )
 
     manual_type = st.selectbox(T["override_type"], T["override_opts"])
-
-    st.subheader(T["source_id_header"])
-    source_id = st.text_input(T["source_id_label"], placeholder=T["source_id_placeholder"])
 
     scrape_btn = st.button(T["run_btn"], type="primary", use_container_width=True)
 
@@ -201,7 +198,7 @@ if scrape_btn:
             raw_content = raw_text,
             source_type = detected_type,
             source_url  = final_url,
-            source_id   = source_id or "SXX",
+            source_id   = "SXX",
             ai_provider = provider_key,
             api_key     = api_key,
             model       = model,
@@ -241,21 +238,19 @@ if scrape_btn:
     col2.write(f"{T['guide_device']} {result.get('repair:device','')}")
     col3.write(f"{T['guide_diff']} {result.get('repair:difficultyLevel','')}")
 
-    # ── Steps ─────────────────────────────────────────────────────────────────
-    st.subheader(f"{T['repair_steps']} ({len(steps)})")
-    for s in steps:
-        ar = s.get("repair:arRelevance","LOW")
-        ar_class = {"HIGH":"ar-high","MEDIUM":"ar-medium","LOW":"ar-low"}.get(ar,"ar-low")
-        crit = ", ".join(s.get("repair:arCriteria",[]))
-        cls  = s.get("repair:classification","")
-        css  = {"Necessary":"nec","Helpful":"help","Not Needed":"nn"}.get(cls,"nn")
-        exp_label = (
-            f"Step {s.get('schema:position','?')} — "
-            f"{s.get('schema:name','')[:60]} "
-            f"[{T['ar_label']}: {ar}] [{cls}]"
-        )
-        with st.expander(exp_label):
-            st.markdown(f"<div class='{css}'>", unsafe_allow_html=True)
+    # ── Necessary Section ─────────────────────────────────────────────────────
+    nec_steps   = [s for s in steps   if s.get("repair:classification") == "Necessary"]
+    nec_trouble = [t for t in trouble if t.get("repair:classification") == "Necessary"]
+    nec_count   = len(nec_steps) + len(nec_trouble) + len(warnings)
+
+    st.subheader(f"🟢 {T['section_necessary']} ({nec_count})")
+
+    for s in nec_steps:
+        ar       = s.get("repair:arRelevance", "LOW")
+        ar_class = {"HIGH": "ar-high", "MEDIUM": "ar-medium", "LOW": "ar-low"}.get(ar, "ar-low")
+        crit     = ", ".join(s.get("repair:arCriteria", []))
+        with st.expander(f"🔩 Step {s.get('schema:position','?')} — {s.get('schema:name','')[:60]} [{T['ar_label']}: {ar}]"):
+            st.markdown("<div class='nec'>", unsafe_allow_html=True)
             st.write(f"{T['instruction']} {s.get('schema:text','')}")
             st.markdown(
                 f"<span class='{ar_class}'>{T['ar_rel']}: **{ar}**</span> "
@@ -269,43 +264,53 @@ if scrape_btn:
                 st.caption(f"{T['images']}: {', '.join(s['schema:image'][:2])}")
             st.markdown("</div>", unsafe_allow_html=True)
 
-    # ── Troubleshooting ───────────────────────────────────────────────────────
-    if trouble:
-        st.subheader(f"{T['trouble']} ({len(trouble)})")
-        for t in trouble:
-            etype = t.get("repair:type","")
-            ec    = t.get("repair:errorCode","")
-            prob  = t.get("repair:relatedProblem","")
-            cls   = t.get("repair:classification","Helpful")
-            css   = "nec" if cls == "Necessary" else "help"
-            label = f"[{etype.upper()}] {ec+' — ' if ec else ''}{t.get('schema:text','')[:80]}"
-            with st.expander(label):
-                st.markdown(f"<div class='{css}'>", unsafe_allow_html=True)
-                st.write(f"{T['text_label']} {t.get('schema:text','')}")
-                if prob: st.write(f"{T['related_prob']} {prob}")
-                st.write(f"{T['classif']} {cls} ({t.get('repair:criteriaCode','')})")
-                st.markdown("</div>", unsafe_allow_html=True)
+    for t in nec_trouble:
+        etype = t.get("repair:type", "")
+        ec    = t.get("repair:errorCode", "")
+        with st.expander(f"🔍 [{etype.upper()}] {ec + ' — ' if ec else ''}{t.get('schema:text','')[:80]}"):
+            st.markdown("<div class='nec'>", unsafe_allow_html=True)
+            st.write(f"{T['text_label']} {t.get('schema:text','')}")
+            st.write(f"{T['classif']} Necessary ({t.get('repair:criteriaCode','')})")
+            st.markdown("</div>", unsafe_allow_html=True)
 
-    # ── Tools & Warnings ──────────────────────────────────────────────────────
-    col1, col2 = st.columns(2)
-    with col1:
-        if tools:
-            st.subheader(f"{T['tools']} ({len(tools)})")
-            for t in tools:
-                has_alt = t.get("repair:hasAlternative", False)
-                cls     = "Helpful" if has_alt else "Necessary"
-                st.markdown(
-                    f"<div class='{'help' if has_alt else 'nec'}'>"
-                    f"<b>{t.get('name','')}</b> — {cls}"
-                    f"{'  *(has alternative)*' if has_alt else ''}"
-                    f"</div>", unsafe_allow_html=True
-                )
-    with col2:
-        if warnings:
-            st.subheader(f"{T['warnings']} ({len(warnings)})")
-            for w in warnings:
-                if len(w) > 20:
-                    st.markdown(f"<div class='nec'>⚠️ {w[:200]}</div>", unsafe_allow_html=True)
+    for w in warnings:
+        if len(w) > 20:
+            st.markdown(f"<div class='nec'>⚠️ {w[:200]}</div>", unsafe_allow_html=True)
+
+    # ── Helpful Section ───────────────────────────────────────────────────────
+    help_steps   = [s for s in steps   if s.get("repair:classification") == "Helpful"]
+    help_trouble = [t for t in trouble if t.get("repair:classification") == "Helpful"]
+    help_count   = len(help_steps) + len(help_trouble)
+
+    st.subheader(f"🟡 {T['section_helpful']} ({help_count})")
+
+    for s in help_steps:
+        ar       = s.get("repair:arRelevance", "LOW")
+        ar_class = {"HIGH": "ar-high", "MEDIUM": "ar-medium", "LOW": "ar-low"}.get(ar, "ar-low")
+        crit     = ", ".join(s.get("repair:arCriteria", []))
+        with st.expander(f"🔩 Step {s.get('schema:position','?')} — {s.get('schema:name','')[:60]} [{T['ar_label']}: {ar}]"):
+            st.markdown("<div class='help'>", unsafe_allow_html=True)
+            st.write(f"{T['instruction']} {s.get('schema:text','')}")
+            st.markdown(
+                f"<span class='{ar_class}'>{T['ar_rel']}: **{ar}**</span> "
+                f"| {T['criteria']}: {crit or '—'} "
+                f"| {T['phase1_code']}: {s.get('repair:criteriaCode','')}",
+                unsafe_allow_html=True
+            )
+            if s.get("repair:arExplanation"):
+                st.caption(f"{T['ar_label']}: {s['repair:arExplanation']}")
+            if s.get("schema:image"):
+                st.caption(f"{T['images']}: {', '.join(s['schema:image'][:2])}")
+            st.markdown("</div>", unsafe_allow_html=True)
+
+    for t in help_trouble:
+        etype = t.get("repair:type", "")
+        ec    = t.get("repair:errorCode", "")
+        with st.expander(f"🔍 [{etype.upper()}] {ec + ' — ' if ec else ''}{t.get('schema:text','')[:80]}"):
+            st.markdown("<div class='help'>", unsafe_allow_html=True)
+            st.write(f"{T['text_label']} {t.get('schema:text','')}")
+            st.write(f"{T['classif']} Helpful ({t.get('repair:criteriaCode','')})")
+            st.markdown("</div>", unsafe_allow_html=True)
 
     # ── Full JSON ─────────────────────────────────────────────────────────────
     st.subheader(T["full_json"])
@@ -314,7 +319,7 @@ if scrape_btn:
 
     # ── Download ──────────────────────────────────────────────────────────────
     st.markdown("---")
-    sid   = source_id or "SXX"
+    sid   = "SXX"
     fname = f"RepairGuide_{sid}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
     st.download_button(
         label               = T["download_btn"],

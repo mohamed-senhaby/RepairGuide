@@ -227,6 +227,44 @@ Output ONLY valid JSON in this exact structure. No markdown, no explanations.
 
 ---
 
+## CLASSIFICATION RULES — DERIVED FROM 664 MANUALLY ANALYSED ELEMENTS
+
+These rules are derived from a manual analysis of 664 elements across 26 real repair sources.
+Apply them EXACTLY to match the validated ground truth.
+
+### ALWAYS NECESSARY (do not override):
+- Every repair step (numbered instructions) → Necessary, A4
+- Guide title / repair task name → Necessary, A3
+- Error codes (E01, F21, etc.) → Necessary, A1
+- Error meanings / fault descriptions → Necessary, A1
+- Required tools with no stated alternative → Necessary, A3
+- Safety warnings / hazard notices → Necessary, A2
+- Problem descriptions (what fault is being fixed) → Necessary, A1
+- Prerequisite steps (must-do before starting) → Necessary, A4
+- Diagnostic interpretations (what a reading means) → Necessary, A1
+- Component / model identification needed for the repair → Necessary, A3
+- Section/subsection headers that name a repair stage → Necessary, A3
+
+### ALWAYS HELPFUL (do not override):
+- Tips and tricks ("to avoid mess…", "easier if you…") → Helpful, B1/B2
+- Clarifications and explanatory context → Helpful, B3
+- Difficulty rating or experience level → Helpful, B3
+- Time estimates / repair duration → Helpful, B2
+- Maintenance notes (periodic care advice) → Helpful, B2
+- Troubleshooting advice (what to do IF something goes wrong) → Helpful, B3
+- Context / background information → Helpful, B3
+- Ratings, reviews, success rates → Helpful, B3
+- Tools where an alternative is explicitly mentioned → Helpful, B4
+
+### ALWAYS NOT NEEDED (exclude entirely — do not put in output):
+- Website metadata, page titles, breadcrumbs → Not Needed, C1
+- Marketing content, product promotions, prices → Not Needed, C2
+- Article links, related guides, "see also" → Not Needed, C1
+- Tool prices or purchase links → Not Needed, C2
+- Social sharing, comments, ratings prompts → Not Needed, C3
+- Statistics unrelated to the repair task → Not Needed, C4
+- Energy labels, consumption data, spec sheets → Not Needed, C4
+
 ## CRITICAL RULES
 
 1. Include ONLY repair-relevant content — skip website navigation, marketing, energy labels

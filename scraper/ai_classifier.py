@@ -47,11 +47,69 @@ def _clean_json(text: str) -> str:
     return text.strip()
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# CLASSIFICATION ENFORCEMENT (derived from 664-element manual analysis)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# repair:type values that are always Necessary (from Excel Element_Classification)
+_ALWAYS_NECESSARY_TYPES = {
+    "problem", "errorcode", "error code", "error mean", "errormean",
+    "diagnostic_interpretation", "prerequisite_step", "prerequisite",
+    "safety", "warning",
+}
+
+# repair:type values that are always Helpful
+_ALWAYS_HELPFUL_TYPES = {
+    "tip", "comment_tip", "clarification", "context", "troubleshooting",
+    "maintenance_note", "difficulty", "rate", "repair_time", "time_estimate",
+    "introduction", "result", "conclusion",
+}
+
+def _enforce_classification(result: dict) -> dict:
+    """
+    Correct any misclassifications in AI output based on the rules derived
+    from the 664-element manual analysis (Excel Repair_Source_Analysis_Template).
+
+    Rules enforced:
+    - All schema:step entries → Necessary / A4  (steps are always required)
+    - troubleshooting items:  type determines classification (see lookup tables)
+    - safetyWarnings always stay Necessary
+    - Tools without alternative → Necessary A3 ; with alternative → Helpful B4
+    """
+    # 1. Every step is Necessary
+    for step in result.get("schema:step", []):
+        if step.get("repair:classification") != "Necessary":
+            step["repair:classification"] = "Necessary"
+            step["repair:criteriaCode"]   = "A4"
+
+    # 2. Troubleshooting items: enforce by repair:type
+    for item in result.get("repair:troubleshooting", []):
+        rtype = item.get("repair:type", "").lower().replace(" ", "_")
+        if rtype in _ALWAYS_NECESSARY_TYPES:
+            item["repair:classification"] = "Necessary"
+            if not item.get("repair:criteriaCode"):
+                item["repair:criteriaCode"] = "A1"
+        elif rtype in _ALWAYS_HELPFUL_TYPES:
+            item["repair:classification"] = "Helpful"
+            if not item.get("repair:criteriaCode"):
+                item["repair:criteriaCode"] = "B3"
+
+    # 3. Tools
+    for tool in result.get("schema:tool", []):
+        has_alt = tool.get("repair:hasAlternative", False)
+        tool["repair:classification"] = "Helpful" if has_alt else "Necessary"
+
+    return result
+
+
 def _post_process(result: dict, source_url: str, source_id: str, source_type: str) -> dict:
     """
     Ensure RepairGuide JSON-LD has all required fields after AI response.
     Fills in any missing metadata and validates counts.
     """
+    # Apply classification rules derived from manual analysis
+    result = _enforce_classification(result)
+
     # Ensure metadata fields
     result.setdefault("repair:metadata", {})
     result["repair:metadata"]["repair:scrapedAt"]   = datetime.utcnow().isoformat() + "Z"
