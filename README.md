@@ -113,8 +113,18 @@ streamlit run scraper/app.py
 
 Then open your browser at **http://localhost:8501**
 
+### Testing API Key
+
+To quickly test the application without creating your own API key, you can use the following key:
+
+```
+AIzaSyBwc40jrZ4B6yPty-ac_zRIqiKnORGLwGo
+```
+
+> **Note:** This key is provided for testing purposes only. Usage may be limited or revoked at any time.
+
 ### Usage
-1. Enter your **Gemini API key** in the sidebar
+1. Enter your **Gemini API key** in the sidebar (or use the test key above)
 2. Select input mode: **URL**, **PDF upload**, or **pasted text**
 3. Enter the repair source URL or upload a PDF
 4. Click **Extract and Classify**
