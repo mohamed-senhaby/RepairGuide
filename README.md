@@ -32,24 +32,23 @@ This bachelor thesis addresses the structured organisation of publicly available
 RepairGuide/
 │
 ├── README.md                          # This file
+├── app.py                             # Streamlit user interface
+├── requirements.txt                   # Python dependencies
 │
 ├── schema/
 │   ├── repairguide_schema.json        # Complete RepairGuide JSON-LD schema specification
 │   └── repairguide_example_S01.json   # Populated schema example based on source S01
 │
 ├── scraper/
-│   ├── app.py                         # Streamlit user interface
 │   ├── extractor.py                   # Source-specific content extractors
 │   ├── ai_classifier.py               # AI-based classification stage
 │   ├── ai_prompt.py                   # System prompt for Gemini API
 │   ├── translations.py                # German/English language support
-│   └── requirements.txt              # Python dependencies
+│   └── __init__.py                    # Package initialiser
 │
-├── validation/
-│   └── Repair_Source_Analysis_Template.xlsx   # Source analysis dataset and validation results
-│
-└── appendix/
-    └── Table_A1_Sources.xlsx          # Complete list of all 26 analysed repair sources
+└── validation/
+    ├── Repair_Source_Analysis_Template.xlsx   # Source analysis dataset and validation results
+    └── analyized_Files/               # Per-source validation output files
 ```
 
 ---
